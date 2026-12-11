@@ -22,9 +22,9 @@
 
                 @if(count($availableBelts) > 0)
                 <div class="animate-fade-in">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">2. Selecciona el Cinturón</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">2. ¿De qué grado te examinas?</label>
                     <select wire:model.live="selectedBelt" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-cyan-brand focus:ring-cyan-brand dark:bg-gray-700 dark:border-gray-600 dark:text-white sm:text-base p-3 transition-colors">
-                        <option value="">-- Elige tu cinturón actual --</option>
+                        <option value="">-- Elige el grado del que te examinas --</option>
                         @foreach($availableBelts as $belt)
                             <option value="{{ $belt }}">{{ $belt }}</option>
                         @endforeach
@@ -168,7 +168,7 @@
                 <path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
             </svg>
             <h3 class="mt-2 text-sm font-semibold text-gray-900 dark:text-white">Ningún examen seleccionado</h3>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Selecciona tu grupo de edad y cinturón para ver el temario.</p>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Selecciona tu grupo de edad y el grado del que te examinas para ver el temario.</p>
         </div>
         @endif
         
