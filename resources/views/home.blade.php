@@ -762,7 +762,7 @@
             <div class="text-center mb-12">
                 <h2 class="text-4xl md:text-5xl font-heading text-cyan-brand mb-4">Programa de Exámenes</h2>
                 <p class="text-gray-600 max-w-2xl mx-auto text-lg">
-                    Selecciona tu grupo de edad y cinturón actual para ver los requisitos de tu próximo examen de grado.
+                    Selecciona tu grupo de edad y el grado del que te examinas para ver los requisitos de tu examen.
                 </p>
             </div>
 

@@ -41,7 +41,7 @@ En lugar de crear un esquema relacional sobredimensionado para datos de examen q
 
 ### 3.2. Visor Interactivo Web (`App\Livewire\ExamViewer`)
 Componente Livewire situado en la página principal o sección de temarios:
-- Permite alternar con un solo clic entre las edades y cinturones disponibles.
+- Permite seleccionar el grupo de edad y el **grado/cinturón del que se examina el alumno** (grado objetivo del examen, no el cinturón actual que posee), evitando confusiones con la progresión del temario en `exam_syllabus.json`.
 - Formatea los términos coreanos y su traducción al español separando las cadenas por el delimitador `:`.
 - Incrusta el reproductor de YouTube de forma responsiva para facilitar el aprendizaje visual del Poomsae.
 - Incluye el botón directo de impresión/descarga en PDF.
