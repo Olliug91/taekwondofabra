@@ -141,7 +141,7 @@
                     <div class="grid grid-cols-1 gap-6 print:gap-4">
                         
                         @if(isset($currentExam['application_kicks']) && $currentExam['application_kicks'] !== '-' && $currentExam['application_kicks'] !== 'No procede')
-                            <x-technique-list title="Patadas en Pao (3 repeticiones por guardia)" :items="$this->parseTechniques($currentExam['application_kicks'])" />
+                            <x-technique-list title="Patadas en Pao" :items="$this->parseTechniques($currentExam['application_kicks'])" />
                         @endif
 
                         @if(isset($currentExam['application_combination']) && $currentExam['application_combination'] !== '-' && $currentExam['application_combination'] !== 'No procede')
