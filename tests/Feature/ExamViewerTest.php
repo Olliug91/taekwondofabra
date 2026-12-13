@@ -27,4 +27,47 @@ class ExamViewerTest extends TestCase
             ->set('selectedBelt', 'Blanco-Amarillo')
             ->assertSee('Examen: Blanco-Amarillo');
     }
+
+    public function test_exam_syllabus_json_is_valid_and_clean(): void
+    {
+        $raw = file_get_contents(resource_path('data/exam_syllabus.json'));
+        $data = json_decode($raw, true);
+
+        $this->assertIsArray($data);
+        $this->assertArrayHasKey('iniciacion', $data);
+        $this->assertArrayHasKey('cadete', $data);
+        $this->assertArrayHasKey('junior_adulto', $data);
+
+        $forbiddenTypos = [
+            'bajar maki',
+            'mondollyo top',
+            'apie cambiado',
+            'Pibote',
+            'contrataque',
+            'contrataquen',
+            'detro',
+            'neryop',
+        ];
+
+        foreach ($forbiddenTypos as $typo) {
+            $this->assertStringNotContainsStringIgnoringCase($typo, $raw, "Typo '{$typo}' found in exam_syllabus.json");
+        }
+
+        foreach ($data as $ageGroup => $exams) {
+            foreach ($exams as $exam) {
+                foreach ($exam as $field => $value) {
+                    if ($field === 'belt') {
+                        continue;
+                    }
+                    foreach (explode("\n", (string) $value) as $line) {
+                        $trimmed = trim($line);
+                        $this->assertFalse(
+                            str_starts_with($trimmed, '.'),
+                            "Stray leading period in {$ageGroup} -> {$exam['belt']} -> {$field}: {$trimmed}"
+                        );
+                    }
+                }
+            }
+        }
+    }
 }
