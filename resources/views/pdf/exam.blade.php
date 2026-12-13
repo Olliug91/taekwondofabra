@@ -251,10 +251,19 @@
             <div class="section-title">3. Poomsae</div>
             <div class="subsection" style="text-align: center;">
                 @php
-                    $pMap = [
-                        '1º Poomsae' => 1, '2º Poomsae' => 2, '3º Poomsae' => 3, '4º Poomsae' => 4,
-                        '5º Poomsae' => 5, '6º Poomsae' => 6, '7º Poomsae' => 7, '8º Poomsae' => 8,
-                        'Koryo' => 9, 'Kumgang' => 10,
+                    $qrMap = [
+                        '1º Kicho' => 'https://youtu.be/nTkV6czDYBU',
+                        '2º Kicho' => 'https://youtu.be/VOxJzFbPKGE',
+                        '1º Poomsae' => url('/1poomsae'),
+                        '2º Poomsae' => url('/2poomsae'),
+                        '3º Poomsae' => url('/3poomsae'),
+                        '4º Poomsae' => url('/4poomsae'),
+                        '5º Poomsae' => url('/5poomsae'),
+                        '6º Poomsae' => url('/6poomsae'),
+                        '7º Poomsae' => url('/7poomsae'),
+                        '8º Poomsae' => url('/8poomsae'),
+                        'Koryo' => 'https://youtu.be/fmx-rUFCDQ4',
+                        'Kumgang' => 'https://youtu.be/iPiqh72R2ms',
                     ];
                 @endphp
                 <table style="width: 100%; border-collapse: separate; border-spacing: 15px 15px; margin-left: -15px;">
@@ -265,18 +274,18 @@
                                 $p = trim($p);
                                 if ($p == '') continue;
                                 $cleanP = preg_replace('/^[-·]\s*/u', '', $p);
-                                $pId = null;
-                                foreach($pMap as $name => $id) {
+                                $qrUrl = null;
+                                foreach($qrMap as $name => $targetUrl) {
                                     if (stripos($cleanP, $name) !== false) {
-                                        $pId = $id;
+                                        $qrUrl = $targetUrl;
                                         break;
                                     }
                                 }
                             @endphp
                             <td style="width: 50%; text-align: center; border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px; background-color: #f9fafb; vertical-align: top;">
                                 <h4 style="margin-top: 0; margin-bottom: 10px; color: #111827; font-size: 14px;">{{ $cleanP }}</h4>
-                                @if($pId)
-                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data={{ urlencode(url('/' . $pId . 'poomsae')) }}" width="90" height="90" style="margin-bottom: 5px;">
+                                @if($qrUrl)
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data={{ urlencode($qrUrl) }}" width="90" height="90" style="margin-bottom: 5px;">
                                     <br>
                                     <span style="font-size: 10px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px;">Escanear para ver vídeo</span>
                                 @else
@@ -297,7 +306,7 @@
             
             @if(isset($currentExam['application_kicks']) && $currentExam['application_kicks'] !== '-' && $currentExam['application_kicks'] !== 'No procede')
             <div class="subsection">
-                <h4>Patadas en Pao (3 repeticiones por guardia)</h4>
+                <h4>Patadas en Pao</h4>
                 <table class="tech-table">
                     @foreach(array_chunk(parseTechniques($currentExam['application_kicks']), 2) as $row)
                     <tr>

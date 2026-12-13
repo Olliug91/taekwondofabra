@@ -38,7 +38,7 @@ En lugar de crear un esquema relacional sobredimensionado para datos de examen q
   - `cadete`: Alumnos de 8 a 13 años.
   - `junior-adultos`: Alumnos a partir de 14 años.
 - **Campos técnicos:** `physical` (pruebas físicas), `stances` (posiciones), `defenses` (defensas), `attacks` (ataques de mano), `kicks` (patadas), `poomsae` (forma requerida), `application_kicks`, `application_combination` y `application_kyorugi` (aplicaciones técnicas).
-- **Normalización de formato:** Todas las entradas de listas utilizan viñeta `· ` consistente (evitando puntos `.` sueltos que alteran el parseo), ortografía revisada en español y romanización coreana unificada.
+- **Normalización de formato:** Todas las entradas de listas utilizan viñeta `· ` consistente (evitando puntos `.` sueltos que alteran el parseo), ortografía revisada en español, romanización coreana unificada y traducción al castellano en todas las técnicas (`stances`, `defenses`, `attacks`, `kicks`) de todos los grupos y cinturones.
 
 ### 3.2. Visor Interactivo Web (`App\Livewire\ExamViewer`)
 Componente Livewire situado en la página principal o sección de temarios:

@@ -25,7 +25,9 @@ class ExamViewerTest extends TestCase
             ->assertSee('-- Elige el grado del que te examinas --')
             ->assertDontSee('-- Elige tu cinturón actual --')
             ->set('selectedBelt', 'Blanco-Amarillo')
-            ->assertSee('Examen: Blanco-Amarillo');
+            ->assertSee('Examen: Blanco-Amarillo')
+            ->assertSee('Patadas en Pao')
+            ->assertDontSee('Patadas en Pao (3 repeticiones por guardia)');
     }
 
     public function test_exam_syllabus_json_is_valid_and_clean(): void
@@ -47,11 +49,14 @@ class ExamViewerTest extends TestCase
             'contrataquen',
             'detro',
             'neryop',
+            'anteriores',
         ];
 
         foreach ($forbiddenTypos as $typo) {
             $this->assertStringNotContainsStringIgnoringCase($typo, $raw, "Typo '{$typo}' found in exam_syllabus.json");
         }
+
+        $translatedFields = ['stances', 'defenses', 'attacks', 'kicks'];
 
         foreach ($data as $ageGroup => $exams) {
             foreach ($exams as $exam) {
@@ -65,9 +70,44 @@ class ExamViewerTest extends TestCase
                             str_starts_with($trimmed, '.'),
                             "Stray leading period in {$ageGroup} -> {$exam['belt']} -> {$field}: {$trimmed}"
                         );
+
+                        if (in_array($field, $translatedFields, true) && $trimmed !== '' && $trimmed !== '-') {
+                            $parts = explode(':', $trimmed, 2);
+                            $this->assertNotEmpty(
+                                trim($parts[1] ?? ''),
+                                "Missing Spanish translation in {$ageGroup} -> {$exam['belt']} -> {$field}: {$trimmed}"
+                            );
+                        }
                     }
                 }
             }
         }
+    }
+
+    public function test_pdf_view_renders_qr_codes_for_kichos_and_all_previous_poomsaes(): void
+    {
+        $syllabus = json_decode(file_get_contents(resource_path('data/exam_syllabus.json')), true);
+
+        $iniciacionAmarillo = collect($syllabus['iniciacion'])->firstWhere('belt', 'Amarillo');
+        $htmlKicho = view('pdf.exam', [
+            'currentExam' => $iniciacionAmarillo,
+            'ageGroup' => 'iniciacion',
+        ])->render();
+
+        $this->assertStringContainsString(urlencode('https://youtu.be/nTkV6czDYBU'), $htmlKicho);
+        $this->assertStringContainsString(urlencode('https://youtu.be/VOxJzFbPKGE'), $htmlKicho);
+        $this->assertStringNotContainsString('(Básico)', $htmlKicho);
+
+        $cadeteRojo = collect($syllabus['cadete'])->firstWhere('belt', 'Rojo');
+        $htmlRojo = view('pdf.exam', [
+            'currentExam' => $cadeteRojo,
+            'ageGroup' => 'cadete',
+        ])->render();
+
+        for ($i = 1; $i <= 8; $i++) {
+            $this->assertStringContainsString($i.'º Poomsae', $htmlRojo);
+            $this->assertStringContainsString(urlencode(url('/'.$i.'poomsae')), $htmlRojo);
+        }
+        $this->assertStringNotContainsString('(Básico)', $htmlRojo);
     }
 }
