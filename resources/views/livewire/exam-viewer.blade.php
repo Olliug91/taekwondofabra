@@ -11,12 +11,12 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">1. Selecciona tu Grupo de Edad</label>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">1. Selecciona tu Clase</label>
                     <select wire:model.live="ageGroup" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-cyan-brand focus:ring-cyan-brand dark:bg-gray-700 dark:border-gray-600 dark:text-white sm:text-base p-3 transition-colors">
                         <option value="">-- Elige una opción --</option>
-                        <option value="iniciacion">Iniciación (3-7 años)</option>
-                        <option value="cadete">Cadete (8-13 años)</option>
-                        <option value="junior_adulto">Junior / Adultos (+14 años)</option>
+                        <option value="iniciacion">Infantil (17:30)</option>
+                        <option value="cadete">Precadete y Cadete — con medios cinturones</option>
+                        <option value="junior_adulto">Junior y Senior — cinturones enteros</option>
                     </select>
                 </div>
 
@@ -55,9 +55,9 @@
                     Examen: {{ $currentExam['belt'] }}
                 </h1>
                 <p class="text-cyan-100 text-lg font-medium">
-                    Grupo: {{ 
-                        $ageGroup == 'iniciacion' ? 'Iniciación (3-7 años)' : 
-                        ($ageGroup == 'cadete' ? 'Cadete (8-13 años)' : 'Junior / Adultos (+14 años)') 
+                    Clase: {{ 
+                        $ageGroup == 'iniciacion' ? 'Infantil (17:30)' : 
+                        ($ageGroup == 'cadete' ? 'Precadete y Cadete — con medios cinturones' : 'Junior y Senior — cinturones enteros') 
                     }}
                 </p>
             </div>
@@ -168,7 +168,7 @@
                 <path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
             </svg>
             <h3 class="mt-2 text-sm font-semibold text-gray-900 dark:text-white">Ningún examen seleccionado</h3>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Selecciona tu grupo de edad y el grado del que te examinas para ver el temario.</p>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Selecciona tu clase y el grado del que te examinas para ver el temario.</p>
         </div>
         @endif
         

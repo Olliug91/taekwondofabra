@@ -33,10 +33,10 @@ Taekwondo Fabra es la plataforma web corporativa y educativa del club de artes m
 
 ### 3.1. Base de Conocimiento del Temario (`resources/data/exam_syllabus.json`)
 En lugar de crear un esquema relacional sobredimensionado para datos de examen que raramente cambian en tiempo de ejecución, el temario reside en un fichero JSON estructurado.
-- **Grupos de edad:**
-  - `iniciacion`: Alumnos de 3 a 7 años.
-  - `cadete`: Alumnos de 8 a 13 años.
-  - `junior-adultos`: Alumnos a partir de 14 años.
+- **Clases / Grupos de examen (claves internas del JSON):**
+  - `iniciacion`: **Infantil (17:30)**
+  - `cadete`: **Precadete y Cadete — con medios cinturones**
+  - `junior_adulto`: **Junior y Senior — cinturones enteros**
 - **Campos técnicos:** `physical` (pruebas físicas), `stances` (posiciones), `defenses` (defensas), `attacks` (ataques de mano), `kicks` (patadas), `poomsae` (forma requerida), `application_kicks`, `application_combination` y `application_kyorugi` (aplicaciones técnicas).
 - **Normalización de formato:** Todas las entradas de listas utilizan viñeta `· ` consistente (evitando puntos `.` sueltos que alteran el parseo), ortografía revisada en español, romanización coreana unificada y traducción al castellano en todas las técnicas (`stances`, `defenses`, `attacks`, `kicks`) de todos los grupos y cinturones.
 

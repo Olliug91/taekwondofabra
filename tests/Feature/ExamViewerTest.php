@@ -12,20 +12,26 @@ class ExamViewerTest extends TestCase
     {
         $this->get(route('home'))
             ->assertStatus(200)
-            ->assertSee('el grado del que te examinas')
+            ->assertSee('Selecciona tu clase y el grado del que te examinas')
             ->assertDontSee('cinturón actual para ver los requisitos');
     }
 
     public function test_exam_viewer_selector_asks_for_target_grade_and_loads_syllabus(): void
     {
         Livewire::test(ExamViewer::class)
-            ->assertSee('Selecciona tu grupo de edad y el grado del que te examinas para ver el temario.')
+            ->assertSee('1. Selecciona tu Clase')
+            ->assertSee('Infantil (17:30)')
+            ->assertSee('Precadete y Cadete — con medios cinturones')
+            ->assertSee('Junior y Senior — cinturones enteros')
+            ->assertDontSee('Iniciación (3-7 años)')
+            ->assertSee('Selecciona tu clase y el grado del que te examinas para ver el temario.')
             ->set('ageGroup', 'iniciacion')
             ->assertSee('2. ¿De qué grado te examinas?')
             ->assertSee('-- Elige el grado del que te examinas --')
             ->assertDontSee('-- Elige tu cinturón actual --')
             ->set('selectedBelt', 'Blanco-Amarillo')
             ->assertSee('Examen: Blanco-Amarillo')
+            ->assertSee('Clase: Infantil (17:30)')
             ->assertSee('Patadas en Pao')
             ->assertDontSee('Patadas en Pao (3 repeticiones por guardia)');
     }
