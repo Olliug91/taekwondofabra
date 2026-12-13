@@ -138,9 +138,9 @@
     <div class="header">
         <h1>Examen: {{ $currentExam['belt'] }}</h1>
         <p>
-            Grupo: {{ 
-                $ageGroup == 'iniciacion' ? 'Iniciación (3-7 años)' : 
-                ($ageGroup == 'cadete' ? 'Cadete (8-13 años)' : 'Junior / Adultos (+14 años)') 
+            Clase: {{ 
+                $ageGroup == 'iniciacion' ? 'Infantil (17:30)' : 
+                ($ageGroup == 'cadete' ? 'Precadete y Cadete — con medios cinturones' : 'Junior y Senior — cinturones enteros') 
             }} | Taekwondo Fabra Valencia
         </p>
     </div>
