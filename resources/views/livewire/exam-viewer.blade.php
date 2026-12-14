@@ -150,46 +150,90 @@
                 </div>
                 @endif
 
-                @if(isset($currentExam['poomsae']) && $currentExam['poomsae'] !== '-' && $currentExam['poomsae'] !== 'No procede' && (! $onlyNew || count($this->poomsaeVideos) > 0))
+                @if(isset($currentExam['poomsae']) && $currentExam['poomsae'] !== '-' && $currentExam['poomsae'] !== 'No procede' && (count($this->primaryPoomsaeVideos) > 0 || count($this->previousPoomsaeVideos) > 0))
                 <div class="exam-section">
                     <h3 class="text-xl font-bold text-gray-800 dark:text-white print:text-black border-b-2 border-cyan-100 dark:border-gray-600 pb-2 mb-4 flex items-center gap-2">
                         <span class="bg-cyan-100 text-cyan-800 p-1.5 rounded-lg">☯️</span> 3. Poomsae
                     </h3>
-                    @if(! $onlyNew)
-                    <div class="text-gray-600 dark:text-gray-300 print:text-black whitespace-pre-line mb-4">
-                        {{ $currentExam['poomsae'] }}
-                    </div>
-                    @endif
-                    
-                    @if(count($this->poomsaeVideos) > 0)
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 no-print">
-                        @foreach($this->poomsaeVideos as $video)
-                        <div class="p-3 rounded-xl border {{ !empty($video['is_new']) ? 'bg-amber-50/60 dark:bg-amber-900/20 border-amber-300 dark:border-amber-600/60' : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600' }}">
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <h4 class="font-bold text-sm text-cyan-brand flex items-center gap-2">
-                                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
-                                    <span>{{ $video['title'] }}</span>
-                                </h4>
-                                @if(!empty($video['is_new']))
-                                    <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
-                                        Nuevo
-                                    </span>
+
+                    @if(count($this->primaryPoomsaeVideos) > 0)
+                    <div class="mb-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-cyan-brand mb-3">
+                            Principal de este examen
+                        </p>
+                        <div class="grid grid-cols-1 {{ count($this->primaryPoomsaeVideos) > 1 ? 'sm:grid-cols-2' : 'max-w-xl' }} gap-4 no-print">
+                            @foreach($this->primaryPoomsaeVideos as $video)
+                            <div class="p-4 rounded-xl border-2 shadow-sm {{ !empty($video['is_new']) ? 'bg-amber-50/70 dark:bg-amber-900/20 border-amber-300 dark:border-amber-600/70' : 'bg-cyan-50/50 dark:bg-gray-700/60 border-cyan-200 dark:border-cyan-700' }}">
+                                <div class="flex items-center justify-between gap-2 mb-2.5">
+                                    <h4 class="font-bold text-base text-cyan-brand flex items-center gap-2">
+                                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
+                                        <span>{{ $video['title'] }}</span>
+                                    </h4>
+                                    @if(!empty($video['is_new']))
+                                        <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                                            Nuevo
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="aspect-video w-full rounded-lg overflow-hidden bg-black shadow-sm">
+                                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/{{ $video['id'] }}" title="{{ $video['title'] }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                </div>
+                                @if(!empty($video['detail_url']))
+                                <div class="mt-2.5 flex justify-end">
+                                    <a href="{{ $video['detail_url'] }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-brand hover:text-[#007bb5] hover:underline transition-colors">
+                                        <span>Ver paso a paso</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
                                 @endif
                             </div>
-                            <div class="aspect-video w-full rounded-lg overflow-hidden bg-black shadow-sm">
-                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/{{ $video['id'] }}" title="{{ $video['title'] }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                            </div>
-                            @if(!empty($video['detail_url']))
-                            <div class="mt-2.5 flex justify-end">
-                                <a href="{{ $video['detail_url'] }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-brand hover:text-[#007bb5] hover:underline transition-colors">
-                                    <span>Ver paso a paso</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </a>
-                            </div>
-                            @endif
+                            @endforeach
                         </div>
-                        @endforeach
+                        <div class="hidden print:block text-black whitespace-pre-line mb-2">
+                            {{ $currentExam['poomsae'] }}
+                        </div>
                     </div>
+                    @endif
+
+                    @if(count($this->previousPoomsaeVideos) > 0)
+                    <details class="no-print mt-6 bg-gray-50/80 dark:bg-gray-700/30 rounded-xl border border-gray-200 dark:border-gray-600 p-4 group">
+                        <summary class="cursor-pointer list-none flex flex-col sm:flex-row sm:items-center justify-between gap-2 select-none">
+                            <div>
+                                <span class="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                    Poomsaes anteriores · repaso acumulativo ({{ count($this->previousPoomsaeVideos) }})
+                                </span>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                                    {{ collect($this->previousPoomsaeVideos)->pluck('title')->implode(', ') }}
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-brand shrink-0">
+                                <span class="group-open:hidden">Ver vídeos</span>
+                                <span class="hidden group-open:inline">Ocultar vídeos</span>
+                                <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </summary>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+                            @foreach($this->previousPoomsaeVideos as $video)
+                            <div class="p-3 rounded-xl border bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-600">
+                                <h4 class="font-bold text-sm text-gray-700 dark:text-gray-200 mb-2 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-gray-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
+                                    <span>{{ $video['title'] }}</span>
+                                </h4>
+                                <div class="aspect-video w-full rounded-lg overflow-hidden bg-black shadow-sm">
+                                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/{{ $video['id'] }}" title="{{ $video['title'] }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                </div>
+                                @if(!empty($video['detail_url']))
+                                <div class="mt-2 flex justify-end">
+                                    <a href="{{ $video['detail_url'] }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-brand hover:text-[#007bb5] hover:underline transition-colors">
+                                        <span>Ver paso a paso</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </details>
                     @endif
                 </div>
                 @endif

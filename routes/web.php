@@ -33,9 +33,13 @@ Route::get('/examenes/descargar-pdf/{ageGroup}/{belt}', function ($ageGroup, $be
         abort(404);
     }
 
+    $poomsaeLists = \App\Livewire\ExamViewer::resolvePoomsaeLists($syllabusData[$ageGroup], $belt, $ageGroup);
+
     $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.exam', [
         'currentExam' => $currentExam,
         'ageGroup' => $ageGroup,
+        'primaryPoomsaes' => $poomsaeLists['primary'],
+        'previousPoomsaes' => $poomsaeLists['previous'],
     ])->setOptions(['isRemoteEnabled' => true]);
 
     // Download or stream? For download use ->download(...), for view use ->stream(...)

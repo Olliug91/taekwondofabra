@@ -41,17 +41,21 @@ class ExamViewerTest extends TestCase
     {
         Livewire::test(ExamViewer::class)
             ->set('ageGroup', 'cadete')
-            ->call('selectBelt', 'Amarillo')
-            ->assertSee('Examen: Amarillo')
-            ->assertSee('Ver solo lo nuevo de este grado')
+            ->call('selectBelt', 'Naranja')
+            ->assertSee('Examen: Naranja')
+            ->assertSee('Principal de este examen')
+            ->assertSee('3º Poomsae')
+            ->assertSee('Poomsaes anteriores · repaso acumulativo (2)')
+            ->assertSee('1º Poomsae, 2º Poomsae')
             ->assertSee('Ver paso a paso')
-            ->assertSee(route('poomsae.show', ['id' => 1]), false)
+            ->assertSee(route('poomsae.show', ['id' => 3]), false)
             ->assertSee('Are maki')
-            ->assertSee('Momtong an maki')
+            ->assertSee('Jansonnal momtong bakat maki')
             ->set('onlyNew', true)
-            ->assertSee('Mostrando solo novedades respecto a Blanco-Amarillo')
-            ->assertSee('Momtong an maki')
-            ->assertDontSee('Are maki');
+            ->assertSee('Mostrando solo novedades respecto a Amarillo-Naranja')
+            ->assertSee('Jansonnal momtong bakat maki')
+            ->assertDontSee('Are maki')
+            ->assertDontSee('Poomsaes anteriores · repaso acumulativo');
     }
 
     public function test_exam_syllabus_json_is_valid_and_clean(): void

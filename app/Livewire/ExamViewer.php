@@ -130,10 +130,8 @@ class ExamViewer extends Component
             }
         }
 
-        $poomsaeText = $this->currentExam['poomsae'] ?? '';
-        $previousPoomsaeText = $this->previousExam['poomsae'] ?? '';
-        foreach (['1º Kicho', '2º Kicho', '1º Poomsae', '2º Poomsae', '3º Poomsae', '4º Poomsae', '5º Poomsae', '6º Poomsae', '7º Poomsae', '8º Poomsae', 'Koryo', 'Kumgang'] as $poomsaeKey) {
-            if (str_contains($poomsaeText, $poomsaeKey) && ! str_contains($previousPoomsaeText, $poomsaeKey)) {
+        foreach ($this->primaryPoomsaeVideos as $video) {
+            if ($video['is_new']) {
                 $count++;
             }
         }
@@ -141,44 +139,115 @@ class ExamViewer extends Component
         return $count;
     }
 
-    public function getPoomsaeVideosProperty()
+    public static function poomsaeCatalog(): array
     {
-        if (! $this->currentExam || ! isset($this->currentExam['poomsae'])) {
-            return [];
-        }
-
-        $poomsaeText = $this->currentExam['poomsae'];
-        $previousPoomsaeText = $this->previousExam['poomsae'] ?? '';
-        $hasPrevious = $this->previousExam !== null;
-        $videos = [];
-
-        $mapping = [
-            '1º Kicho' => ['title' => 'Kicho Il Bo', 'id' => 'nTkV6czDYBU', 'detail_url' => null],
-            '2º Kicho' => ['title' => 'Kicho I Bo', 'id' => 'VOxJzFbPKGE', 'detail_url' => null],
-            '1º Poomsae' => ['title' => '1º Poomsae', 'id' => '6Vp6DywacIw', 'detail_url' => route('poomsae.show', ['id' => 1])],
-            '2º Poomsae' => ['title' => '2º Poomsae', 'id' => 'OHcfJj-wt9U', 'detail_url' => route('poomsae.show', ['id' => 2])],
-            '3º Poomsae' => ['title' => '3º Poomsae', 'id' => 's16_vF_k290', 'detail_url' => route('poomsae.show', ['id' => 3])],
-            '4º Poomsae' => ['title' => '4º Poomsae', 'id' => 'jRmC3P6eGk4', 'detail_url' => route('poomsae.show', ['id' => 4])],
-            '5º Poomsae' => ['title' => '5º Poomsae', 'id' => 'y-H5VQjcDwQ', 'detail_url' => route('poomsae.show', ['id' => 5])],
-            '6º Poomsae' => ['title' => '6º Poomsae', 'id' => 'jieZpO_shxQ', 'detail_url' => route('poomsae.show', ['id' => 6])],
-            '7º Poomsae' => ['title' => '7º Poomsae', 'id' => 'OChGu0evclI', 'detail_url' => route('poomsae.show', ['id' => 7])],
-            '8º Poomsae' => ['title' => '8º Poomsae', 'id' => 'CkifSGXPhBY', 'detail_url' => route('poomsae.show', ['id' => 8])],
-            'Koryo' => ['title' => 'Koryo', 'id' => 'fmx-rUFCDQ4', 'detail_url' => null],
-            'Kumgang' => ['title' => 'Kumgang', 'id' => 'iPiqh72R2ms', 'detail_url' => null],
+        return [
+            '1º Kicho' => ['key' => '1º Kicho', 'title' => 'Kicho Il Bo', 'id' => 'nTkV6czDYBU', 'detail_url' => null, 'qr_url' => 'https://youtu.be/nTkV6czDYBU'],
+            '2º Kicho' => ['key' => '2º Kicho', 'title' => 'Kicho I Bo', 'id' => 'VOxJzFbPKGE', 'detail_url' => null, 'qr_url' => 'https://youtu.be/VOxJzFbPKGE'],
+            '1º Poomsae' => ['key' => '1º Poomsae', 'title' => '1º Poomsae', 'id' => '6Vp6DywacIw', 'detail_url' => route('poomsae.show', ['id' => 1]), 'qr_url' => url('/1poomsae')],
+            '2º Poomsae' => ['key' => '2º Poomsae', 'title' => '2º Poomsae', 'id' => 'OHcfJj-wt9U', 'detail_url' => route('poomsae.show', ['id' => 2]), 'qr_url' => url('/2poomsae')],
+            '3º Poomsae' => ['key' => '3º Poomsae', 'title' => '3º Poomsae', 'id' => 's16_vF_k290', 'detail_url' => route('poomsae.show', ['id' => 3]), 'qr_url' => url('/3poomsae')],
+            '4º Poomsae' => ['key' => '4º Poomsae', 'title' => '4º Poomsae', 'id' => 'jRmC3P6eGk4', 'detail_url' => route('poomsae.show', ['id' => 4]), 'qr_url' => url('/4poomsae')],
+            '5º Poomsae' => ['key' => '5º Poomsae', 'title' => '5º Poomsae', 'id' => 'y-H5VQjcDwQ', 'detail_url' => route('poomsae.show', ['id' => 5]), 'qr_url' => url('/5poomsae')],
+            '6º Poomsae' => ['key' => '6º Poomsae', 'title' => '6º Poomsae', 'id' => 'jieZpO_shxQ', 'detail_url' => route('poomsae.show', ['id' => 6]), 'qr_url' => url('/6poomsae')],
+            '7º Poomsae' => ['key' => '7º Poomsae', 'title' => '7º Poomsae', 'id' => 'OChGu0evclI', 'detail_url' => route('poomsae.show', ['id' => 7]), 'qr_url' => url('/7poomsae')],
+            '8º Poomsae' => ['key' => '8º Poomsae', 'title' => '8º Poomsae', 'id' => 'CkifSGXPhBY', 'detail_url' => route('poomsae.show', ['id' => 8]), 'qr_url' => url('/8poomsae')],
+            'Koryo' => ['key' => 'Koryo', 'title' => 'Koryo', 'id' => 'fmx-rUFCDQ4', 'detail_url' => null, 'qr_url' => 'https://youtu.be/fmx-rUFCDQ4'],
+            'Kumgang' => ['key' => 'Kumgang', 'title' => 'Kumgang', 'id' => 'iPiqh72R2ms', 'detail_url' => null, 'qr_url' => 'https://youtu.be/iPiqh72R2ms'],
         ];
+    }
 
-        foreach ($mapping as $key => $video) {
-            if (str_contains($poomsaeText, $key)) {
-                $isNew = $hasPrevious && ! str_contains($previousPoomsaeText, $key);
-                if ($this->onlyNew && $hasPrevious && ! $isNew) {
-                    continue;
-                }
-                $video['is_new'] = $isNew;
-                $videos[] = $video;
+    public static function resolvePoomsaeLists(array $exams, string $belt, string $ageGroup): array
+    {
+        $exams = array_values($exams);
+        $currentIndex = null;
+
+        foreach ($exams as $index => $exam) {
+            if (($exam['belt'] ?? '') === $belt) {
+                $currentIndex = $index;
+                break;
             }
         }
 
-        return $videos;
+        if ($currentIndex === null) {
+            return ['primary' => [], 'previous' => []];
+        }
+
+        $catalog = self::poomsaeCatalog();
+        $currentText = $exams[$currentIndex]['poomsae'] ?? '';
+        $hasPrevious = $currentIndex > 0;
+
+        $seenInEarlier = [];
+        for ($i = 0; $i < $currentIndex; $i++) {
+            $earlierText = $exams[$i]['poomsae'] ?? '';
+            foreach ($catalog as $key => $item) {
+                if (str_contains($earlierText, $key)) {
+                    $seenInEarlier[$key] = true;
+                }
+            }
+        }
+
+        $primary = [];
+        $primaryKeys = [];
+        foreach ($catalog as $key => $item) {
+            if (str_contains($currentText, $key)) {
+                $item['is_new'] = $hasPrevious && ! isset($seenInEarlier[$key]);
+                $primary[] = $item;
+                $primaryKeys[$key] = true;
+            }
+        }
+
+        $previous = [];
+        foreach ($catalog as $key => $item) {
+            if (isset($seenInEarlier[$key]) && ! isset($primaryKeys[$key])) {
+                if ($ageGroup === 'cadete' && $currentIndex >= 2 && str_contains($key, 'Kicho')) {
+                    continue;
+                }
+                $item['is_new'] = false;
+                $previous[] = $item;
+            }
+        }
+
+        return [
+            'primary' => $primary,
+            'previous' => $previous,
+        ];
+    }
+
+    public function getPrimaryPoomsaeVideosProperty(): array
+    {
+        if (! $this->currentExam || ! $this->ageGroup || ! isset($this->syllabusData[$this->ageGroup])) {
+            return [];
+        }
+
+        $lists = self::resolvePoomsaeLists($this->syllabusData[$this->ageGroup], $this->currentExam['belt'], $this->ageGroup);
+        $primary = $lists['primary'];
+
+        if ($this->onlyNew && $this->previousExam !== null) {
+            return array_values(array_filter($primary, fn (array $v) => $v['is_new']));
+        }
+
+        return $primary;
+    }
+
+    public function getPreviousPoomsaeVideosProperty(): array
+    {
+        if (! $this->currentExam || ! $this->ageGroup || ! isset($this->syllabusData[$this->ageGroup])) {
+            return [];
+        }
+
+        if ($this->onlyNew && $this->previousExam !== null) {
+            return [];
+        }
+
+        $lists = self::resolvePoomsaeLists($this->syllabusData[$this->ageGroup], $this->currentExam['belt'], $this->ageGroup);
+
+        return $lists['previous'];
+    }
+
+    public function getPoomsaeVideosProperty()
+    {
+        return array_merge($this->primaryPoomsaeVideos, $this->previousPoomsaeVideos);
     }
 
     public function parsePhysical(?string $text, bool $applyFilter = true): array
