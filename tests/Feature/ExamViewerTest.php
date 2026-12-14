@@ -27,13 +27,31 @@ class ExamViewerTest extends TestCase
             ->assertSee('Selecciona tu clase y el grado del que te examinas para ver el temario.')
             ->set('ageGroup', 'iniciacion')
             ->assertSee('2. ¿De qué grado te examinas?')
-            ->assertSee('-- Elige el grado del que te examinas --')
+            ->assertSee('Blanco-Amarillo')
             ->assertDontSee('-- Elige tu cinturón actual --')
-            ->set('selectedBelt', 'Blanco-Amarillo')
+            ->call('selectBelt', 'Blanco-Amarillo')
             ->assertSee('Examen: Blanco-Amarillo')
             ->assertSee('Clase: Infantil (17:30)')
             ->assertSee('Patadas en Pao')
-            ->assertDontSee('Patadas en Pao (3 repeticiones por guardia)');
+            ->assertDontSee('Patadas en Pao (3 repeticiones por guardia)')
+            ->assertDontSee('Ver paso a paso');
+    }
+
+    public function test_exam_viewer_highlights_new_items_filters_only_new_and_links_poomsae_steps(): void
+    {
+        Livewire::test(ExamViewer::class)
+            ->set('ageGroup', 'cadete')
+            ->call('selectBelt', 'Amarillo')
+            ->assertSee('Examen: Amarillo')
+            ->assertSee('Ver solo lo nuevo de este grado')
+            ->assertSee('Ver paso a paso')
+            ->assertSee(route('poomsae.show', ['id' => 1]), false)
+            ->assertSee('Are maki')
+            ->assertSee('Momtong an maki')
+            ->set('onlyNew', true)
+            ->assertSee('Mostrando solo novedades respecto a Blanco-Amarillo')
+            ->assertSee('Momtong an maki')
+            ->assertDontSee('Are maki');
     }
 
     public function test_exam_syllabus_json_is_valid_and_clean(): void
