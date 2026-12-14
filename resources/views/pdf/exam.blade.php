@@ -249,48 +249,27 @@
         @if(isset($currentExam['poomsae']) && $currentExam['poomsae'] !== '-' && $currentExam['poomsae'] !== 'No procede')
         <div class="section">
             <div class="section-title">3. Poomsae</div>
+            @php
+                if (!isset($primaryPoomsaes) || !isset($previousPoomsaes)) {
+                    $allSyllabus = json_decode(file_get_contents(resource_path('data/exam_syllabus.json')), true);
+                    $resolved = \App\Livewire\ExamViewer::resolvePoomsaeLists($allSyllabus[$ageGroup] ?? [], $currentExam['belt'], $ageGroup);
+                    $primaryPoomsaes = $resolved['primary'];
+                    $previousPoomsaes = $resolved['previous'];
+                }
+            @endphp
+
+            @if(!empty($primaryPoomsaes))
             <div class="subsection" style="text-align: center;">
-                @php
-                    $qrMap = [
-                        '1º Kicho' => 'https://youtu.be/nTkV6czDYBU',
-                        '2º Kicho' => 'https://youtu.be/VOxJzFbPKGE',
-                        '1º Poomsae' => url('/1poomsae'),
-                        '2º Poomsae' => url('/2poomsae'),
-                        '3º Poomsae' => url('/3poomsae'),
-                        '4º Poomsae' => url('/4poomsae'),
-                        '5º Poomsae' => url('/5poomsae'),
-                        '6º Poomsae' => url('/6poomsae'),
-                        '7º Poomsae' => url('/7poomsae'),
-                        '8º Poomsae' => url('/8poomsae'),
-                        'Koryo' => 'https://youtu.be/fmx-rUFCDQ4',
-                        'Kumgang' => 'https://youtu.be/iPiqh72R2ms',
-                    ];
-                @endphp
+                <h4 style="text-align: left; color: #007bb5; margin-bottom: 8px;">Principal de este examen</h4>
                 <table style="width: 100%; border-collapse: separate; border-spacing: 15px 15px; margin-left: -15px;">
-                    @foreach(array_chunk(explode("\n", $currentExam['poomsae']), 2) as $row)
+                    @foreach(array_chunk($primaryPoomsaes, 2) as $row)
                     <tr>
                         @foreach($row as $p)
-                            @php
-                                $p = trim($p);
-                                if ($p == '') continue;
-                                $cleanP = preg_replace('/^[-·]\s*/u', '', $p);
-                                $qrUrl = null;
-                                foreach($qrMap as $name => $targetUrl) {
-                                    if (stripos($cleanP, $name) !== false) {
-                                        $qrUrl = $targetUrl;
-                                        break;
-                                    }
-                                }
-                            @endphp
-                            <td style="width: 50%; text-align: center; border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px; background-color: #f9fafb; vertical-align: top;">
-                                <h4 style="margin-top: 0; margin-bottom: 10px; color: #111827; font-size: 14px;">{{ $cleanP }}</h4>
-                                @if($qrUrl)
-                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data={{ urlencode($qrUrl) }}" width="90" height="90" style="margin-bottom: 5px;">
-                                    <br>
-                                    <span style="font-size: 10px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px;">Escanear para ver vídeo</span>
-                                @else
-                                    <div style="height: 90px; line-height: 90px; color: #9ca3af; font-size: 11px;">(Básico)</div>
-                                @endif
+                            <td style="width: 50%; text-align: center; border: 2px solid #0098DA; border-radius: 8px; padding: 15px; background-color: #f0f9ff; vertical-align: top;">
+                                <h4 style="margin-top: 0; margin-bottom: 10px; color: #004f74; font-size: 14px;">{{ $p['key'] }}</h4>
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data={{ urlencode($p['qr_url']) }}" width="90" height="90" style="margin-bottom: 5px;">
+                                <br>
+                                <span style="font-size: 10px; color: #007bb5; text-transform: uppercase; letter-spacing: 1px;">Escanear para ver vídeo</span>
                             </td>
                         @endforeach
                         @if(count($row) == 1) <td style="width: 50%; border: none; background: transparent;"></td> @endif
@@ -298,6 +277,28 @@
                     @endforeach
                 </table>
             </div>
+            @endif
+
+            @if(!empty($previousPoomsaes))
+            <div class="subsection" style="text-align: center;">
+                <h4 style="text-align: left; color: #6b7280; margin-bottom: 8px;">Poomsaes anteriores (repaso acumulativo)</h4>
+                <table style="width: 100%; border-collapse: separate; border-spacing: 12px 12px; margin-left: -12px;">
+                    @foreach(array_chunk($previousPoomsaes, 2) as $row)
+                    <tr>
+                        @foreach($row as $p)
+                            <td style="width: 50%; text-align: center; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; background-color: #f9fafb; vertical-align: top;">
+                                <h4 style="margin-top: 0; margin-bottom: 8px; color: #374151; font-size: 13px;">{{ $p['key'] }}</h4>
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data={{ urlencode($p['qr_url']) }}" width="75" height="75" style="margin-bottom: 4px;">
+                                <br>
+                                <span style="font-size: 9px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px;">Escanear para repasar</span>
+                            </td>
+                        @endforeach
+                        @if(count($row) == 1) <td style="width: 50%; border: none; background: transparent;"></td> @endif
+                    </tr>
+                    @endforeach
+                </table>
+            </div>
+            @endif
         </div>
         @endif
 
